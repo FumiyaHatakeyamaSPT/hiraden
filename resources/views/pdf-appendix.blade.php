@@ -1,0 +1,1 @@
+<style>body{font-size:10pt;color:#1c3444}h1{font-size:18pt}h2{font-size:11pt;border-bottom:1px solid #b8c9d4}p{line-height:1.65;word-wrap:break-word}</style><h1>別紙　記載事項</h1><p>{{$report->snapshot['customer']}}　{{$report->date}}</p>@foreach($rows as [$label,$value])<h2>{{$loop->iteration}}　{{$label}}</h2><p>{!! nl2br(e($value)) !!}</p>@endforeach

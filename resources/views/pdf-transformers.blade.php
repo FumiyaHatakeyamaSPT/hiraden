@@ -1,0 +1,4 @@
+<style>body{font-size:9pt;color:#203743}h1{font-size:15pt}table{width:100%;border-collapse:collapse}td,th{padding:4px;border:1px solid #b9c8d2;text-align:center}th{background:#eaf1f7}td:first-child{text-align:left}</style>
+<h1>別紙　変圧器点検記録（7台目以降）</h1><p>{{$report->snapshot['customer']}}　{{$report->date}}　{{$report->snapshot['inspector']}}</p>
+<table><thead><tr><th>番号</th><th>機器名・型式・製造番号</th><th>相数</th><th>容量<br>kVA</th><th>台数</th>@foreach($columns as $column)<th>{{$column['label']}}<br>{{$column['unit']??''}}</th>@endforeach</tr></thead>
+<tbody>@foreach($equipment as $item)<tr><td>{{$loop->iteration+6}}</td><td>{{implode('　',array_filter([$item['name'],$item['model']??'',$item['serial']??'']))}}</td><td>{{$item['phase']??''}}</td><td>{{$item['capacity']??''}}</td><td>{{$item['count']??''}}</td>@foreach($columns as $column)<td>{{$fields['eq_'.$item['id'].'_'.$column['key']]??''}}</td>@endforeach</tr>@endforeach</tbody></table>

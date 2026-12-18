@@ -1,0 +1,765 @@
+{
+  "common": {
+    "title": "基本情報",
+    "fields": [
+      {
+        "key": "reference",
+        "label": "管理番号",
+        "type": "text"
+      },
+      {
+        "key": "subject",
+        "label": "件名",
+        "type": "text"
+      }
+    ]
+  },
+  "visit": {
+    "title": "日時・天候",
+    "fields": [
+      {
+        "key": "enter",
+        "label": "入場日時",
+        "type": "datetime-local"
+      },
+      {
+        "key": "leave",
+        "label": "退場日時",
+        "type": "datetime-local"
+      },
+      {
+        "key": "weather",
+        "label": "天候",
+        "type": "text"
+      },
+      {
+        "key": "outside",
+        "label": "外気温",
+        "type": "number",
+        "unit": "℃"
+      },
+      {
+        "key": "inside",
+        "label": "室温",
+        "type": "number",
+        "unit": "℃"
+      },
+      {
+        "key": "humidity",
+        "label": "室内湿度",
+        "type": "number",
+        "unit": "%"
+      }
+    ]
+  },
+  "current": {
+    "title": "検針（現在値）",
+    "fields": [
+      {
+        "key": "all",
+        "label": "全日電力量",
+        "type": "number",
+        "unit": "kWh"
+      },
+      {
+        "key": "active",
+        "label": "有効電力量",
+        "type": "number",
+        "unit": "kWh"
+      },
+      {
+        "key": "reactive",
+        "label": "無効電力量",
+        "type": "number",
+        "unit": "kvarh"
+      },
+      {
+        "key": "demand",
+        "label": "最大需要電力",
+        "type": "number",
+        "unit": "kW"
+      }
+    ]
+  },
+  "confirmed": {
+    "title": "検針（確定値）",
+    "fields": [
+      {
+        "key": "all",
+        "label": "全日電力量",
+        "type": "number",
+        "unit": "kWh"
+      },
+      {
+        "key": "active",
+        "label": "有効電力量",
+        "type": "number",
+        "unit": "kWh"
+      },
+      {
+        "key": "reactive",
+        "label": "無効電力量",
+        "type": "number",
+        "unit": "kvarh"
+      },
+      {
+        "key": "demand",
+        "label": "最大需要電力",
+        "type": "number",
+        "unit": "kW"
+      }
+    ]
+  },
+  "panel": {
+    "title": "高圧盤",
+    "fields": [
+      {
+        "key": "rs",
+        "label": "R–S線間電圧",
+        "type": "number",
+        "unit": "V"
+      },
+      {
+        "key": "st",
+        "label": "S–T線間電圧",
+        "type": "number",
+        "unit": "V"
+      },
+      {
+        "key": "tr",
+        "label": "T–R線間電圧",
+        "type": "number",
+        "unit": "V"
+      },
+      {
+        "key": "r",
+        "label": "R相電流",
+        "type": "number",
+        "unit": "A"
+      },
+      {
+        "key": "s",
+        "label": "S相電流",
+        "type": "number",
+        "unit": "A"
+      },
+      {
+        "key": "t",
+        "label": "T相電流",
+        "type": "number",
+        "unit": "A"
+      },
+      {
+        "key": "power",
+        "label": "電力",
+        "type": "number",
+        "unit": "kW"
+      },
+      {
+        "key": "factor",
+        "label": "力率",
+        "type": "number",
+        "unit": "%"
+      }
+    ]
+  },
+  "inspection": {
+    "title": "機器の判定",
+    "fields": [
+      {
+        "key": "item0",
+        "label": "区分開閉器",
+        "type": "choice"
+      },
+      {
+        "key": "note0",
+        "label": "区分開閉器の記事",
+        "type": "optional"
+      },
+      {
+        "key": "item1",
+        "label": "高圧キャビネット",
+        "type": "choice"
+      },
+      {
+        "key": "note1",
+        "label": "高圧キャビネットの記事",
+        "type": "optional"
+      },
+      {
+        "key": "item2",
+        "label": "引込線",
+        "type": "choice"
+      },
+      {
+        "key": "note2",
+        "label": "引込線の記事",
+        "type": "optional"
+      },
+      {
+        "key": "item3",
+        "label": "ケーブル",
+        "type": "choice"
+      },
+      {
+        "key": "note3",
+        "label": "ケーブルの記事",
+        "type": "optional"
+      },
+      {
+        "key": "item4",
+        "label": "断路器",
+        "type": "choice"
+      },
+      {
+        "key": "note4",
+        "label": "断路器の記事",
+        "type": "optional"
+      },
+      {
+        "key": "item5",
+        "label": "ヒューズ",
+        "type": "choice"
+      },
+      {
+        "key": "note5",
+        "label": "ヒューズの記事",
+        "type": "optional"
+      },
+      {
+        "key": "item6",
+        "label": "遮断器",
+        "type": "choice"
+      },
+      {
+        "key": "note6",
+        "label": "遮断器の記事",
+        "type": "optional"
+      },
+      {
+        "key": "item7",
+        "label": "変圧器",
+        "type": "choice"
+      },
+      {
+        "key": "note7",
+        "label": "変圧器の記事",
+        "type": "optional"
+      },
+      {
+        "key": "item8",
+        "label": "コンデンサ",
+        "type": "choice"
+      },
+      {
+        "key": "note8",
+        "label": "コンデンサの記事",
+        "type": "optional"
+      },
+      {
+        "key": "item9",
+        "label": "避雷器",
+        "type": "choice"
+      },
+      {
+        "key": "note9",
+        "label": "避雷器の記事",
+        "type": "optional"
+      },
+      {
+        "key": "item10",
+        "label": "保護継電器",
+        "type": "choice"
+      },
+      {
+        "key": "note10",
+        "label": "保護継電器の記事",
+        "type": "optional"
+      },
+      {
+        "key": "item11",
+        "label": "配電盤",
+        "type": "choice"
+      },
+      {
+        "key": "note11",
+        "label": "配電盤の記事",
+        "type": "optional"
+      },
+      {
+        "key": "item12",
+        "label": "接地線",
+        "type": "choice"
+      },
+      {
+        "key": "note12",
+        "label": "接地線の記事",
+        "type": "optional"
+      },
+      {
+        "key": "item13",
+        "label": "受電室",
+        "type": "choice"
+      },
+      {
+        "key": "note13",
+        "label": "受電室の記事",
+        "type": "optional"
+      },
+      {
+        "key": "item14",
+        "label": "低圧設備",
+        "type": "choice"
+      },
+      {
+        "key": "note14",
+        "label": "低圧設備の記事",
+        "type": "optional"
+      },
+      {
+        "key": "item15",
+        "label": "発電機",
+        "type": "choice"
+      },
+      {
+        "key": "note15",
+        "label": "発電機の記事",
+        "type": "optional"
+      },
+      {
+        "key": "item16",
+        "label": "高圧負荷開閉器",
+        "type": "choice"
+      },
+      {
+        "key": "note16",
+        "label": "高圧負荷開閉器の記事",
+        "type": "optional"
+      },
+      {
+        "key": "item17",
+        "label": "直列リアクトル",
+        "type": "choice"
+      },
+      {
+        "key": "note17",
+        "label": "直列リアクトルの記事",
+        "type": "optional"
+      },
+      {
+        "key": "item18",
+        "label": "計器用変成器",
+        "type": "choice"
+      },
+      {
+        "key": "note18",
+        "label": "計器用変成器の記事",
+        "type": "optional"
+      },
+      {
+        "key": "item19",
+        "label": "母線等",
+        "type": "choice"
+      },
+      {
+        "key": "note19",
+        "label": "母線等の記事",
+        "type": "optional"
+      },
+      {
+        "key": "item20",
+        "label": "キュービクル",
+        "type": "choice"
+      },
+      {
+        "key": "note20",
+        "label": "キュービクルの記事",
+        "type": "optional"
+      },
+      {
+        "key": "item21",
+        "label": "配電設備",
+        "type": "choice"
+      },
+      {
+        "key": "note21",
+        "label": "配電設備の記事",
+        "type": "optional"
+      },
+      {
+        "key": "item22",
+        "label": "配線・配線器具",
+        "type": "choice"
+      },
+      {
+        "key": "note22",
+        "label": "配線・配線器具の記事",
+        "type": "optional"
+      },
+      {
+        "key": "item23",
+        "label": "充電装置",
+        "type": "choice"
+      },
+      {
+        "key": "note23",
+        "label": "充電装置の記事",
+        "type": "optional"
+      },
+      {
+        "key": "item24",
+        "label": "蓄電池",
+        "type": "choice"
+      },
+      {
+        "key": "note24",
+        "label": "蓄電池の記事",
+        "type": "optional"
+      },
+      {
+        "key": "item25",
+        "label": "始動装置",
+        "type": "choice"
+      },
+      {
+        "key": "note25",
+        "label": "始動装置の記事",
+        "type": "optional"
+      }
+    ]
+  },
+  "transformer": {
+    "title": "変圧器",
+    "fields": [
+      {
+        "key": "rs",
+        "label": "R–S線間電圧",
+        "type": "number",
+        "unit": "V"
+      },
+      {
+        "key": "st",
+        "label": "S–T線間電圧",
+        "type": "number",
+        "unit": "V"
+      },
+      {
+        "key": "tr",
+        "label": "T–R線間電圧",
+        "type": "number",
+        "unit": "V"
+      },
+      {
+        "key": "r",
+        "label": "R相電流",
+        "type": "number",
+        "unit": "A"
+      },
+      {
+        "key": "s",
+        "label": "S相電流",
+        "type": "number",
+        "unit": "A"
+      },
+      {
+        "key": "t",
+        "label": "T相電流",
+        "type": "number",
+        "unit": "A"
+      },
+      {
+        "key": "temperature",
+        "label": "温度",
+        "type": "number",
+        "unit": "℃"
+      },
+      {
+        "key": "leakage",
+        "label": "漏電",
+        "type": "number",
+        "unit": "mA"
+      }
+    ]
+  },
+  "machine": {
+    "title": "機器点検",
+    "fields": [
+      {
+        "key": "appearance",
+        "label": "外観",
+        "type": "choice"
+      },
+      {
+        "key": "condition",
+        "label": "機能",
+        "type": "choice"
+      },
+      {
+        "key": "judgment",
+        "label": "判定",
+        "type": "choice"
+      },
+      {
+        "key": "memo",
+        "label": "記事",
+        "type": "optional"
+      }
+    ]
+  },
+  "ground": {
+    "title": "接地抵抗",
+    "fields": [
+      {
+        "key": "value",
+        "label": "測定値",
+        "type": "number",
+        "unit": "Ω"
+      },
+      {
+        "key": "result",
+        "label": "判定",
+        "type": "choice"
+      }
+    ]
+  },
+  "low": {
+    "title": "低圧絶縁回路",
+    "fields": [
+      {
+        "key": "result",
+        "label": "判定",
+        "type": "choice"
+      },
+      {
+        "key": "memo1",
+        "label": "備考1",
+        "type": "optional"
+      },
+      {
+        "key": "memo2",
+        "label": "備考2",
+        "type": "optional"
+      },
+      {
+        "key": "memo3",
+        "label": "備考3",
+        "type": "optional"
+      }
+    ]
+  },
+  "high": {
+    "title": "高圧絶縁回路",
+    "fields": [
+      {
+        "key": "value",
+        "label": "測定値1",
+        "type": "number",
+        "unit": "MΩ"
+      },
+      {
+        "key": "second",
+        "label": "測定値2",
+        "type": "number",
+        "unit": "MΩ"
+      },
+      {
+        "key": "ratio",
+        "label": "比率",
+        "type": "number",
+        "unit": "%"
+      },
+      {
+        "key": "result",
+        "label": "判定",
+        "type": "choice"
+      }
+    ]
+  },
+  "gr": {
+    "title": "GR試験",
+    "fields": [
+      {
+        "key": "current",
+        "label": "最小動作電流",
+        "type": "number",
+        "unit": "mA"
+      },
+      {
+        "key": "voltage",
+        "label": "最小動作電圧",
+        "type": "number",
+        "unit": "V"
+      },
+      {
+        "key": "time",
+        "label": "動作時間",
+        "type": "number",
+        "unit": "ms"
+      },
+      {
+        "key": "test",
+        "label": "試験",
+        "type": "choice"
+      },
+      {
+        "key": "phase",
+        "label": "相",
+        "type": "choice"
+      },
+      {
+        "key": "sog",
+        "label": "SOG",
+        "type": "choice"
+      },
+      {
+        "key": "inertia",
+        "label": "慣性",
+        "type": "choice"
+      },
+      {
+        "key": "result",
+        "label": "判定",
+        "type": "choice"
+      }
+    ]
+  },
+  "ocr": {
+    "title": "OCR試験",
+    "fields": [
+      {
+        "key": "start",
+        "label": "限時始動",
+        "type": "number",
+        "unit": "A"
+      },
+      {
+        "key": "delay",
+        "label": "300%時限",
+        "type": "number",
+        "unit": "s"
+      },
+      {
+        "key": "interlock",
+        "label": "連動",
+        "type": "number"
+      },
+      {
+        "key": "instant",
+        "label": "瞬時始動",
+        "type": "number",
+        "unit": "A"
+      },
+      {
+        "key": "time",
+        "label": "瞬時動作時間",
+        "type": "number",
+        "unit": "s"
+      },
+      {
+        "key": "result",
+        "label": "判定",
+        "type": "choice"
+      }
+    ]
+  },
+  "lgr": {
+    "title": "LGR試験",
+    "fields": [
+      {
+        "key": "current",
+        "label": "最小動作電流",
+        "type": "number",
+        "unit": "mA"
+      },
+      {
+        "key": "test",
+        "label": "試験",
+        "type": "choice"
+      },
+      {
+        "key": "result",
+        "label": "判定",
+        "type": "choice"
+      }
+    ]
+  },
+  "notes": {
+    "title": "記事",
+    "fields": [
+      {
+        "key": "notes",
+        "label": "共通記事",
+        "type": "optional"
+      }
+    ]
+  },
+  "finance": {
+    "title": "宛名・請求者",
+    "fields": [
+      {
+        "key": "addressee",
+        "label": "宛名",
+        "type": "text"
+      },
+      {
+        "key": "issuer",
+        "label": "請求者",
+        "type": "text"
+      },
+      {
+        "key": "address",
+        "label": "住所",
+        "type": "text"
+      },
+      {
+        "key": "bank",
+        "label": "振込先",
+        "type": "text"
+      },
+      {
+        "key": "deadline",
+        "label": "支払期限",
+        "type": "text"
+      }
+    ]
+  },
+  "monitor": {
+    "title": "監視装置特性試験",
+    "fields": [
+      {
+        "key": "c1",
+        "label": "回路1",
+        "type": "number",
+        "unit": "mA"
+      },
+      {
+        "key": "c2",
+        "label": "回路2",
+        "type": "number",
+        "unit": "mA"
+      },
+      {
+        "key": "c3",
+        "label": "回路3",
+        "type": "number",
+        "unit": "mA"
+      },
+      {
+        "key": "c4",
+        "label": "回路4",
+        "type": "number",
+        "unit": "mA"
+      },
+      {
+        "key": "test",
+        "label": "テスト",
+        "type": "choice"
+      },
+      {
+        "key": "result",
+        "label": "判定",
+        "type": "choice"
+      }
+    ]
+  }
+}
