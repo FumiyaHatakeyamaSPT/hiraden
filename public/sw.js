@@ -1,4 +1,4 @@
-const cacheName = "inspection-shell-admin-invoices-v1";
+const cacheName = "inspection-shell-customer-receipt-table-v1";
 const shell = [
     "/workspace.html",
     "/app.css",

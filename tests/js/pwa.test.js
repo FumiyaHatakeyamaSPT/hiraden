@@ -109,31 +109,37 @@ test("customer overview shows the newest three per kind and kind-specific lists 
     assert.equal(reportLinks("invoice").length, 0);
 });
 
-test("invoice lists open registered PDFs and distinguish drafts with no PDF", async (t) => {
-    t.mock.getter(globalThis, "navigator", () => ({ onLine: true }));
-    const customer = { id: "site", name: "検証工場", owned: true, role: "manager" };
-    const invoice = (id, day, subject) => ({ id, kind: "invoice", customer_id: "site", date: `2026-10-0${day}`,
-        fields: { common_subject: subject, lines: [] } });
-    const reports = [invoice("plain", 2, "登録済み"), invoice("edited", 3, "登録時の件名"), invoice("older", 1, "過去の請求書")];
-    const drafts = [{ ...invoice("new", 4, "新規下書き"), dirty: true }, { ...invoice("edited", 3, "編集中"), dirty: true }]
-        .map((value) => ({ key: `draft:${value.id}`, value }));
-    const main = { querySelectorAll: () => [], querySelector: () => null };
-    const screen = await openCustomerScreen(main, "#/customer/site", () => null, {
-        customer, reports, device: { read: async () => null, entries: async () => drafts },
+for (const kind of ["invoice", "receipt"]) {
+    test(`${kind} tables show totals and registered PDF links for both customer views`, async (t) => {
+        t.mock.getter(globalThis, "navigator", () => ({ onLine: true }));
+        const customer = { id: "site", name: "検証工場", owned: true, role: "manager" };
+        const document = (id, day, subject) => ({ id, kind, customer_id: "site", date: `2026-10-0${day}`,
+            fields: { common_subject: subject, common_reference: "REF-001", lines: [{ quantity: 1, price: 1000 }] } });
+        const reports = [document("plain", 2, "登録済み"), document("edited", 3, "登録時の件名"), document("older", 1, "過去の書類")];
+        if (kind === "receipt") reports[0].copied = true;
+        const drafts = [{ ...document("new", 4, "新規下書き"), dirty: true }, { ...document("edited", 3, "編集中"), dirty: true }]
+            .map((value) => ({ key: `draft:${value.id}`, value }));
+        const main = { querySelectorAll: () => [], querySelector: () => null };
+        const screen = await openCustomerScreen(main, "#/customer/site", () => null, {
+            customer, reports, device: { read: async () => null, entries: async () => drafts },
+        });
+        screen.run("ctx.bundle = async () => ({ customer, reports });");
+        for (const path of ["#/customer/site", `#/customer/site/${kind}`]) {
+            screen.location.hash = path;
+            await screen.render();
+            assert.match(main.innerHTML, /<th scope="col">件名<\/th><th scope="col">合計金額<\/th><th scope="col">PDF<\/th>/);
+            assert.doesNotMatch(main.innerHTML, /日時|2026-10-0[1-4]|REF-001/);
+            assert.match(main.innerHTML, new RegExp(`href="#/report/site/plain/${kind}"`));
+            assert.match(main.innerHTML, kind === "receipt" ? /<td>1,100 円<\/td>/ : /<td>1,000 円<\/td>/);
+            if (kind === "receipt") assert.match(main.innerHTML, /引継ぎ済み・閲覧専用/);
+            assert.match(main.innerHTML, /href="\/api\/reports\/plain\/pdf\/main" target="_blank" rel="noopener"[^>]*>PDFを開く/);
+            assert.match(main.innerHTML, /href="\/api\/reports\/edited\/pdf\/main"[^>]*>登録済みPDFを開く/);
+            assert.match(main.innerHTML, /未登録/);
+            assert.doesNotMatch(main.innerHTML, /\/api\/reports\/new\/pdf/);
+        }
+        assert.match(main.innerHTML, /href="\/api\/reports\/older\/pdf\/main"/);
     });
-    screen.run("ctx.bundle = async () => ({ customer, reports });");
-    for (const path of ["#/customer/site", "#/customer/site/invoice"]) {
-        screen.location.hash = path;
-        await screen.render();
-        assert.match(main.innerHTML, /<th scope="col">件名<\/th><th scope="col">合計金額<\/th><th scope="col">PDF<\/th>/);
-        assert.doesNotMatch(main.innerHTML, /日時|2026-10-0[1-4]/);
-        assert.match(main.innerHTML, /href="\/api\/reports\/plain\/pdf\/main" target="_blank" rel="noopener"[^>]*>PDFを開く/);
-        assert.match(main.innerHTML, /href="\/api\/reports\/edited\/pdf\/main"[^>]*>登録済みPDFを開く/);
-        assert.match(main.innerHTML, /未登録/);
-        assert.doesNotMatch(main.innerHTML, /\/api\/reports\/new\/pdf/);
-    }
-    assert.match(main.innerHTML, /href="\/api\/reports\/older\/pdf\/main"/);
-});
+}
 
 test("customer search ignores surrounding spaces while retaining filtering, page navigation and sort", async () => {
     const hits = Array.from({ length: 27 }, (_, i) => ({

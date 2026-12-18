@@ -1,17 +1,18 @@
 import { setDialogContent } from "./dialog.js";
 import { amount, total } from "./money.js";
-function invoiceList(c, customerId, rows, registeredIds) {
-    const invoices = rows.map((report) => {
+function financialDocumentTable(c, customerId, kind, rows, registeredIds) {
+    const documents = rows.map((report) => {
         const id = c.e(report.id);
-        const subject = c.e(report.fields.common_subject || "請求書");
-        const draft = report.dirty ? ' <small>端末の下書き</small>' : "";
+        const subject = c.e(report.fields.common_subject || c.names[kind]);
+        const status = report.dirty ? ' <small>端末の下書き</small>'
+            : kind === "receipt" && report.copied ? ' <small>引継ぎ済み・閲覧専用</small>' : "";
         const pdfLabel = report.dirty ? "登録済みPDFを開く" : "PDFを開く";
         const pdf = registeredIds.has(report.id)
             ? `<a class="btn" href="/api/reports/${id}/pdf/main" target="_blank" rel="noopener" aria-label="${subject}の${pdfLabel}">${pdfLabel}</a>`
             : '<span class="muted">未登録</span>';
-        return `<tr><td><a href="#/report/${c.e(customerId)}/${id}/invoice">${subject}</a>${draft}</td><td>${c.e(total("invoice", report.fields.lines || []).total)} 円</td><td>${pdf}</td></tr>`;
+        return `<tr><td><a href="#/report/${c.e(customerId)}/${id}/${kind}">${subject}</a>${status}</td><td>${c.e(total(kind, report.fields.lines || []).total)} 円</td><td>${pdf}</td></tr>`;
     }).join("");
-    return `<div class="table-scroll"><table><thead><tr><th scope="col">件名</th><th scope="col">合計金額</th><th scope="col">PDF</th></tr></thead><tbody>${invoices}</tbody></table></div>`;
+    return `<div class="table-scroll"><table><thead><tr><th scope="col">件名</th><th scope="col">合計金額</th><th scope="col">PDF</th></tr></thead><tbody>${documents}</tbody></table></div>`;
 }
 const newId = () => crypto.randomUUID();
 const emptySettings = () => ({
@@ -310,9 +311,9 @@ async function reconcile(c, mine, theirs, keys, labels = {}) {
 }
 function customerDocumentRows(c, id, kind, reports, registeredIds) {
     if (!reports.length) return '<p class="muted">登録された書類はありません。</p>';
-    if (kind === "invoice") return invoiceList(c, id, reports, registeredIds);
+    if (kind === "invoice" || kind === "receipt") return financialDocumentTable(c, id, kind, reports, registeredIds);
     return reports.map((report) =>
-        `<div class="row"><a href="#/report/${c.e(id)}/${c.e(report.id)}/${kind}">${c.e(report.date)}　${c.e(report.fields.common_subject || c.names[kind])}</a><small>${report.dirty ? "端末に一時保存　" : ""}${report.copied ? "引継ぎ済み・閲覧専用" : report.complete ? "完了" : "未完了"}</small>${kind === "receipt" ? `<span>請求No. ${c.e(report.fields.common_reference)}　${total(kind, report.fields.lines || []).total.toLocaleString("ja-JP")} 円</span>` : ""}</div>`,
+        `<div class="row"><a href="#/report/${c.e(id)}/${c.e(report.id)}/${kind}">${c.e(report.date)}　${c.e(report.fields.common_subject || c.names[kind])}</a><small>${report.dirty ? "端末に一時保存　" : ""}${report.copied ? "引継ぎ済み・閲覧専用" : report.complete ? "完了" : "未完了"}</small></div>`,
     ).join("");
 }
 
